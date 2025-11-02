@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Element Evaluator Dev UI Example</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        padding: 20px;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .post {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 16px;
+        margin: 16px 0;
+      }
+      .profile {
+        display: flex;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .displayName {
+        font-weight: bold;
+        font-size: 16px;
+        margin-right: 8px;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      button {
+        padding: 8px 16px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        background: white;
+        cursor: pointer;
+      }
+      .instructions {
+        background: #f0f0f0;
+        padding: 16px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Element Evaluator Dev UI Example</h1>
+
+    <div class="instructions">
+      <h3>Instructions:</h3>
+      <ol>
+        <li>Build the project: <code>npm run build</code></li>
+        <li>Open this file in a browser</li>
+        <li>Open browser console (F12)</li>
+        <li>Run: <code>initElementEvaluatorDevUI()</code></li>
+        <li>The dev UI overlay should appear in the top-right corner</li>
+        <li>Click "Scan Page" to find candidates</li>
+      </ol>
+    </div>
+
+    <div class="post">
+      <div class="profile">
+        <span class="displayName" data-testid="displayName">John Doe</span>
+        <span class="handle">@johndoe</span>
+      </div>
+      <p>This is a test post with some content.</p>
+      <div class="actions">
+        <button aria-label="Like this post">Like</button>
+        <button aria-label="Repost this post" data-testid="repost-button">Repost</button>
+        <button aria-label="Bookmark this post" class="action-bookmark">Bookmark</button>
+        <button aria-label="Share this post">Share</button>
+      </div>
+    </div>
+
+    <div class="post">
+      <div class="profile">
+        <span class="displayName" data-testid="display-name">Jane Smith</span>
+        <span class="handle">@janesmith</span>
+      </div>
+      <p>Another test post with different content.</p>
+      <div class="actions">
+        <button aria-label="Like this post">Like</button>
+        <button aria-label="Repost this post">Repost</button>
+        <button aria-label="Save this post for later">Save</button>
+      </div>
+    </div>
+
+    <!-- Load the compiled evaluator (after build) -->
+    <script type="module">
+      // Note: This requires the TypeScript to be compiled to dist/
+      // After building, uncomment and adjust the path:
+      // import { initDevUI } from './dist/tools/element-evaluator/index.js';
+      // window.initElementEvaluatorDevUI = initDevUI;
+
+      // For testing, you can manually load via browser console
+      console.log(
+        'To use the dev UI, first build the project (npm run build), then load the compiled module in the console.'
+      );
+    </script>
+  </body>
+</html>
+

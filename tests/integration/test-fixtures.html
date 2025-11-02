@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Element Evaluator Test Fixture</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        padding: 20px;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .post {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 16px;
+        margin: 16px 0;
+      }
+      .profile {
+        display: flex;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .displayName {
+        font-weight: bold;
+        font-size: 16px;
+        margin-right: 8px;
+      }
+      .handle {
+        color: #666;
+        font-size: 14px;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      button {
+        padding: 8px 16px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        background: white;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Element Evaluator Test Page</h1>
+
+    <div class="post">
+      <div class="profile">
+        <span class="displayName" data-testid="displayName">John Doe</span>
+        <span class="handle">@johndoe</span>
+      </div>
+      <p>This is a test post with some content.</p>
+      <div class="actions">
+        <button aria-label="Like this post">Like</button>
+        <button aria-label="Repost this post" data-testid="repost-button">Repost</button>
+        <button aria-label="Bookmark this post" class="action-bookmark">Bookmark</button>
+        <button aria-label="Share this post">Share</button>
+      </div>
+    </div>
+
+    <div class="post">
+      <div class="profile">
+        <span class="profile-name" data-testid="display-name">Jane Smith</span>
+        <span class="handle">@janesmith</span>
+      </div>
+      <p>Another test post with different content.</p>
+      <div class="actions">
+        <button aria-label="Like this post">Like</button>
+        <button aria-label="Repost this post" data-testid="action-repost">Repost</button>
+        <button aria-label="Save this post for later">Save</button>
+      </div>
+    </div>
+
+    <div class="post">
+      <div class="profile">
+        <strong class="displayName">Test User</strong>
+        <span class="handle">@testuser</span>
+      </div>
+      <p>Post with bookmark button.</p>
+      <div class="actions">
+        <button data-testid="bookmark-btn" title="Bookmark">⭐</button>
+        <button data-testid="share-btn">Share</button>
+      </div>
+    </div>
+
+    <!-- Hidden element to test includeHidden option -->
+    <button style="display: none;" aria-label="Bookmark hidden">Hidden Bookmark</button>
+  </body>
+</html>
+
